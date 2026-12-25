@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استمارة تشخيص الحالة النفسية والروحية | محمود مبارك</title>
+<meta name="description" content="استمارة تفاعلية بموشن جرافيك عالي لتشخيص الحالة النفسية والروحية — تصميم الاجي عفو ربه محمود مبارك — 01027775348">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#071018; --bg2:#0b1e2e; --card:rgba(255,255,255,.06); --stroke:rgba(255,255,255,.12);
+  --gold:#e8c476; --gold2:#b8913f; --teal:#2dd4bf; --mint:#a7f3d0; --rose:#fb7185; --amber:#fbbf24;
+  --txt:#f1f5f9; --muted:#94a3b8; --radius:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal','Cairo',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.orb.a{width:420px;height:420px;background:#0f766e;top:-120px;right:-100px}
+.orb.b{width:380px;height:380px;background:#92400e;bottom:-140px;left:-80px;animation-delay:-6s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,50px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:24px 18px 120px}
+/* ===== HERO ===== */
+.hero{text-align:center;padding:38px 10px 10px}
+.crescent{width:92px;height:92px;margin:0 auto 14px;animation:floaty 4s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(232,196,118,.65))}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--stroke);border-radius:999px;padding:7px 18px;font-size:13px;color:var(--gold);font-weight:700;animation:fadeDown .8s ease both}
+h1{font-family:'Cairo';font-size:clamp(30px,6vw,52px);font-weight:900;line-height:1.25;margin:18px 0 10px}
+h1 .word{display:inline-block;opacity:0;transform:translateY(34px);animation:wordUp .7s cubic-bezier(.2,.9,.3,1.4) forwards}
+@keyframes wordUp{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+.grad{background:linear-gradient(90deg,var(--gold),var(--teal),var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.sub{color:var(--muted);font-size:17px;max-width:620px;margin:0 auto;line-height:1.9}
+.credit{margin-top:16px;font-weight:800;color:var(--gold);font-size:15px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;text-decoration:none;font-family:'Cairo';font-weight:800;font-size:16px;border-radius:16px;padding:13px 26px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1205;box-shadow:0 10px 30px rgba(232,196,118,.35)}
+.btn-wa{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;box-shadow:0 10px 30px rgba(34,197,94,.3)}
+.btn-ghost{background:var(--card);border:1px solid var(--stroke);color:var(--txt)}
+.btn-call{background:linear-gradient(135deg,var(--teal),#0f766e);color:#04201c}
+/* ===== PROGRESS ===== */
+.progress-box{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);padding:20px 22px;margin:26px 0;backdrop-filter:blur(12px)}
+.steps-bar{display:flex;justify-content:space-between;position:relative;margin-bottom:14px}
+.steps-bar::before{content:'';position:absolute;top:17px;right:12%;left:12%;height:3px;background:rgba(255,255,255,.12);border-radius:99px}
+#progFill{position:absolute;top:17px;right:12%;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px;transition:width .7s cubic-bezier(.2,.9,.3,1);width:0}
+.step-dot{display:flex;flex-direction:column;align-items:center;gap:6px;z-index:1;font-size:12px;color:var(--muted);width:25%}
+.dot{width:36px;height:36px;border-radius:50%;background:#123043;border:2px solid var(--stroke);display:grid;place-items:center;font-weight:900;transition:all .5s}
+.step-dot.active .dot{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1205;border-color:var(--gold);box-shadow:0 0 0 6px rgba(232,196,118,.18);animation:pulse 1.6s infinite}
+.step-dot.done .dot{background:var(--teal);color:#04201c;border-color:var(--teal)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(232,196,118,.25)}50%{box-shadow:0 0 0 10px rgba(232,196,118,.05)}}
+/* ===== PANELS / FORM ===== */
+.panel{display:none;background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);padding:28px;backdrop-filter:blur(12px)}
+.panel.show{display:block;animation:panelIn .55s cubic-bezier(.2,.9,.3,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateX(-36px) scale(.98)}to{opacity:1;transform:none}}
+.panel h2{font-family:'Cairo';font-size:24px;margin-bottom:6px}
+.panel .hint{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;margin-bottom:7px;font-size:15px}
+.field input,.field select{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--stroke);border-radius:14px;padding:13px 16px;color:var(--txt);font-family:inherit;font-size:16px;outline:none;transition:border-color .3s,box-shadow .3s}
+.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,196,118,.15)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.q{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;margin-bottom:14px;opacity:0;transform:translateY(22px);transition:all .5s}
+.q.in{opacity:1;transform:none}
+.q p{font-weight:700;line-height:1.8;margin-bottom:12px;font-size:16px}
+.q .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--teal),#0f766e);color:#04201c;font-size:13px;font-weight:900;margin-left:8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{flex:1;min-width:110px;text-align:center;padding:10px 8px;border-radius:12px;border:1.5px solid var(--stroke);background:rgba(255,255,255,.03);cursor:pointer;font-size:14px;font-weight:700;transition:all .25s;user-select:none}
+.opt:hover{transform:translateY(-2px);border-color:var(--gold)}
+.opt.sel{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1205;border-color:var(--gold);box-shadow:0 6px 18px rgba(232,196,118,.35);transform:scale(1.03)}
+.error-box{display:none;background:rgba(251,113,133,.15);border:1px solid var(--rose);color:#fecdd3;border-radius:14px;padding:12px 16px;margin:14px 0;font-weight:700}
+.nav-row{display:flex;gap:12px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}
+.err{border-color:var(--rose)!important}
+/* ===== RESULT ===== */
+#resultPanel{text-align:center}
+.result-name{font-family:'Cairo';font-size:clamp(24px,5vw,36px);font-weight:900;margin:6px 0}
+.gauges{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:24px 0}
+.gauge-card{background:rgba(0,0,0,.3);border:1px solid var(--stroke);border-radius:20px;padding:20px 14px;width:190px}
+.gauge-card h3{font-size:15px;margin-bottom:8px}
+.gauge-svg{transform:rotate(-90deg)}
+.gauge-bg{stroke:rgba(255,255,255,.1)}
+.g-val{font-family:'Cairo';font-size:30px;font-weight:900}
+.g-label{font-size:13px;color:var(--muted)}
+.cat{display:inline-block;padding:6px 18px;border-radius:999px;font-weight:900;font-size:15px;margin-top:8px}
+.bar-row{margin:16px 0;text-align:right}
+.bar-row .lab{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:7px}
+.bar{height:14px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.9,.3,1)}
+.rec{text-align:right;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.35);border-radius:18px;padding:20px;margin:18px 0;line-height:2}
+.rec h3{color:var(--teal);margin-bottom:8px;font-family:'Cairo'}
+.rec li{margin-right:20px}
+.urgent{display:none;background:rgba(251,113,133,.14);border:2px solid var(--rose);border-radius:18px;padding:20px;margin:18px 0;line-height:1.9;font-weight:700;animation:shake 2.5s infinite}
+@keyframes shake{0%,100%{transform:none}50%{transform:scale(1.015)}}
+.disclaimer{color:var(--muted);font-size:13px;line-height:1.9;margin-top:16px}
+footer{text-align:center;color:var(--muted);margin-top:30px;line-height:2;font-size:14px}
+footer b{color:var(--gold)}
+.sticky-bar{position:fixed;bottom:0;right:0;left:0;z-index:50;background:rgba(7,16,24,.92);backdrop-filter:blur(14px);border-top:1px solid var(--stroke);padding:12px 16px;display:flex;gap:10px;justify-content:center}
+.sticky-bar a{flex:1;max-width:340px;justify-content:center}
+.confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:99;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+@media print{body{background:#fff;color:#111}.hero,.sticky-bar,#particles,.orb,.nav-row,.cta-row{display:none!important}.panel{border:none;background:#fff}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="orb a"></div><div class="orb b"></div>
+
+<div class="wrap">
+  <!-- HERO -->
+  <header class="hero">
+    <svg class="crescent" viewBox="0 0 100 100"><defs><linearGradient id="gld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dd9a"/><stop offset="1" stop-color="#b8913f"/></linearGradient></defs><path d="M68 8a38 38 0 1 0 24 62A30 30 0 0 1 68 8z" fill="url(#gld)"/><path d="M74 18l3.5 8 8.5 1-6 6 1.5 8.5L74 37l-7.5 4.5L68 33l-6-6 8.5-1z" fill="#2dd4bf"/></svg>
+    <div class="badge">✦ استبيان تفاعلي حديث ✦ بموشن جرافيك عالي الجودة</div>
+    <h1 id="mainTitle"></h1>
+    <p class="sub">استمارة تشخيص إرشادية للحالة <b style="color:var(--teal)">النفسية</b> و<b style="color:var(--gold)">الروحية</b> مبنية على مقاييس نفسية حديثة (PHQ-9 وGAD-7) مع أسئلة محدّثة عن الضغوط والنوم والوساوس والالتزام الروحي — والنتيجة تظهر باسمك فوراً.</p>
+    <div class="credit">تصميم الاجي عفو ربه محمود مبارك</div>
+    <div class="cta-row">
+      <a class="btn btn-wa" href="https://wa.me/201027775348" target="_blank" rel="noopener">💬 واتساب: 01027775348</a>
+      <a class="btn btn-call" href="tel:+201027775348">📞 اتصل: 01027775348</a>
+    </div>
+  </header>
+
+  <!-- PROGRESS -->
+  <div class="progress-box" id="progressBox">
+    <div class="steps-bar">
+      <div id="progFill"></div>
+      <div class="step-dot active" data-dot="0"><div class="dot">١</div>البيانات</div>
+      <div class="step-dot" data-dot="1"><div class="dot">٢</div>النفسية</div>
+      <div class="step-dot" data-dot="2"><div class="dot">٣</div>الضغوط والنوم</div>
+      <div class="step-dot" data-dot="3"><div class="dot">٤</div>الروحية</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:13px"><span id="stepLabel">الخطوة ١ من ٤</span><span id="answeredCount"></span></div>
+  </div>
+
+  <div class="error-box" id="errBox"></div>
+
+  <!-- STEP 1 -->
+  <section class="panel show" id="step0">
+    <h2>👤 البيانات الأساسية</h2>
+    <p class="hint">اكتب اسمك كما تحب أن يظهر في النتيجة — الاسم سيُعرض في أعلى تقرير النتيجة مباشرة.</p>
+    <div class="grid2">
+      <div class="field"><label>الاسم بالكامل أو الاسم الذي تحب ظهوره *</label><input id="fName" type="text" placeholder="مثال: أحمد محمد"></div>
+      <div class="field"><label>رقم الهاتف (اختياري — للمتابعة)</label><input id="fPhone" type="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label>العمر</label><input id="fAge" type="number" min="5" max="100" placeholder="مثال: ٢٥"></div>
+      <div class="field"><label>الجنس</label><select id="fGender"><option value="">اختر…</option><option>ذكر</option><option>أنثى</option></select></div>
+      <div class="field"><label>الحالة الاجتماعية</label><select id="fMarital"><option value="">اختر…</option><option>أعزب</option><option>متزوج</option><option>أرمل / أرملة</option><option>مطلق / مطلقة</option></select></div>
+      <div class="field"><label>مدة الشعور الحالي</label><select id="fDuration"><option value="">اختر…</option><option>أقل من أسبوعين</option><option>من أسبوعين لشهر</option><option>من شهر لثلاثة أشهر</option><option>أكثر من ثلاثة أشهر</option></select></div>
+    </div>
+    <div class="nav-row"><span></span><button class="btn btn-gold" onclick="nextStep(1)">التالي ←</button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel" id="step1">
+    <h2>🧠 الحالة النفسية</h2>
+    <p class="hint">خلال آخر أسبوعين، كم مرة شعرت أو عانيت مما يلي؟ (مقياسا PHQ-9 للاكتئاب وGAD-7 للقلق — بصياغة مبسطة)</p>
+    <div id="qPsych"></div>
+    <div class="nav-row"><button class="btn btn-ghost" onclick="nextStep(0)">→ السابق</button><button class="btn btn-gold" onclick="nextStep(2)">التالي ←</button></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="panel" id="step2">
+    <h2>🌙 الضغوط • النوم • الحياة اليومية</h2>
+    <p class="hint">أسئلة محدّثة عن التوتر المزمن، جودة النوم، التركيز، والعزلة — وهي مؤشرات أساسية في التشخيص الحديث.</p>
+    <div id="qStress"></div>
+    <div class="nav-row"><button class="btn btn-ghost" onclick="nextStep(1)">→ السابق</button><button class="btn btn-gold" onclick="nextStep(3)">التالي ←</button></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="panel" id="step3">
+    <h2>🕌 الحالة الروحية</h2>
+    <p class="hint">القسم الأول عن التزامك وروحانياتك الإيجابية، والثاني عن مؤشرات مزعجة قد تحتاج متابعة روحية (وساوس، ثقل عند العبادة، كوابيس…). الإجابة بـ «نعم/أحياناً/لا».</p>
+    <div id="qSpiritGood"></div>
+    <h3 style="margin:22px 0 12px;color:var(--rose);font-family:'Cairo'">⚠ مؤشرات تحتاج متابعة روحية</h3>
+    <div id="qSpiritBad"></div>
+    <div class="nav-row"><button class="btn btn-ghost" onclick="nextStep(2)">→ السابق</button><button class="btn btn-gold" onclick="showResult()">✦ عرض النتيجة باسمي ✦</button></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="panel" id="resultPanel">
+    <div style="font-size:44px;animation:floaty 3s ease-in-out infinite">🌙</div>
+    <p style="color:var(--muted)">تقرير نتيجة</p>
+    <div class="result-name grad" id="resName"></div>
+    <div id="resCat"></div>
+    <p id="resMeta" style="color:var(--muted);margin-top:8px"></p>
+
+    <div class="urgent" id="urgentBox">
+      ⚠ لاحظنا من إجابتك أن لديك أفكاراً تؤذي نفسك. أنت لست وحدك — تواصل فوراً مع شخص تثق به، أو مع المصمم على <b>01027775348</b>، أو اتصل بالإسعاف <b>123</b> في مصر إذا شعرت بخطر مباشر. حالتك مهمة، والمساعدة متاحة الآن.
+    </div>
+
+    <div class="gauges">
+      <div class="gauge-card"><h3 style="color:var(--teal)">المؤشر النفسي</h3>
+        <svg class="gauge-svg" width="120" height="120" viewBox="0 0 120 120"><circle class="gauge-bg" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle id="ringPsych" cx="60" cy="60" r="52" fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.9,.3,1)"/></svg>
+        <div class="g-val" id="valPsych">٠٪</div><div class="g-label">ضغط نفسي عام</div></div>
+      <div class="gauge-card"><h3 style="color:var(--gold)">المؤشر الروحي</h3>
+        <svg class="gauge-svg" width="120" height="120" viewBox="0 0 120 120"><circle class="gauge-bg" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle id="ringSpirit" cx="60" cy="60" r="52" fill="none" stroke="#e8c476" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.9,.3,1)"/></svg>
+        <div class="g-val" id="valSpirit">٠٪</div><div class="g-label">التزام وقرب روحي</div></div>
+    </div>
+
+    <div id="bars"></div>
+    <div class="rec"><h3>💡 توصيات مخصصة لك</h3><ul id="recList"></ul></div>
+
+    <div class="cta-row">
+      <button class="btn btn-wa" onclick="shareWA()">💬 إرسال النتيجة واتساب للمصمم</button>
+      <button class="btn btn-call" onclick="window.print()">🖨 طباعة / حفظ PDF</button>
+      <button class="btn btn-ghost" onclick="restart()">↻ إعادة تعبئة استمارة جديدة</button>
+    </div>
+    <p class="disclaimer">تنبيه مهم: هذه الاستمارة أداة إرشادية أولية للفرز والتوجيه وليست تشخيصاً طبياً أو روحياً قطعياً نهائياً، ولا تغني عن استشارة طبيب نفسي أو مختص شرعي موثوق عند الحاجة. المؤشرات الروحية تعبّر عما أقررتَ به بنفسك ولا تجزم بأسباب غيبية.<br><b style="color:var(--gold)">تصميم الاجي عفو ربه محمود مبارك — 01027775348</b></p>
+  </section>
+
+  <footer>
+    تصميم الاجي عفو ربه محمود مبارك<br>
+    للتواصل والمتابعة: <a href="tel:+201027775348" style="color:var(--gold);font-weight:800;text-decoration:none">01027775348</a><br>
+    <span style="font-size:12px">نسخة ثابتة على GitHub Pages — تعمل دائماً بلا قفل شهري وبلا خادم</span>
+  </footer>
+</div>
+
+<div class="sticky-bar">
+  <a class="btn btn-wa" href="https://wa.me/201027775348?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B4%D8%AE%D9%8A%D8%B5" target="_blank" rel="noopener">💬 واتساب 01027775348</a>
+  <a class="btn btn-call" href="tel:+201027775348">📞 اتصال مباشر</a>
+</div>
+
+<script>
+/* ============ DATA — updated questions ============ */
+const LIKERT=[['أبداً',0],['أحياناً قليلة',1],['أحياناً كثيرة',2],['دائماً تقريباً',3]];
+const FREQ=[['لا',0],['أحياناً',1],['نعم، كثيراً',2]];
+const QUESTIONS={
+ psych:[
+  {t:'فقدان الاهتمام أو المتعة في أشياء كنت تستمتع بها',g:'depress'},
+  {t:'شعور بالحزن أو الاكتئاب أو اليأس',g:'depress'},
+  {t:'صعوبة في النوم أو النوم المتقطع أو النوم الزائد',g:'depress'},
+  {t:'الشعور بالتعب أو نقص الطاقة أغلب اليوم',g:'depress'},
+  {t:'ضعف الشهية أو الأكل بإفراط',g:'depress'},
+  {t:'شعور بالذنب أو أنك شخص فاشل أو خيّبت آمال نفسك/أهلك',g:'depress'},
+  {t:'صعوبة التركيز في القراءة أو العمل أو أي نشاط',g:'depress'},
+  {t:'بطء في الحركة والكلام ملحوظ من الآخرين، أو العكس: توتر وحركة زائدة',g:'depress'},
+  {t:'أفكار أنك أفضل لو مت، أو أفكار إيذاء النفس',g:'depress',selfHarm:true},
+  {t:'الشعور بالتوتر أو القلق أو «على أعصابك»',g:'anxiety'},
+  {t:'عدم القدرة على إيقاف القلق أو التحكم فيه',g:'anxiety'},
+  {t:'القلق الزائد على أشياء كثيرة مختلفة',g:'anxiety'},
+  {t:'صعوبة الاسترخاء والجلوس بهدوء',g:'anxiety'},
+  {t:'تململ شديد يصعب معه الجلوس ساكناً',g:'anxiety'},
+  {t:'سرعة الغضب أو الانزعاج من أشياء بسيطة',g:'anxiety'},
+  {t:'شعور بالخوف من أن يحدث شيء سيئ فجأة',g:'anxiety'}
+ ],
+ stress:[
+  {t:'أشعر أن ضغوط حياتي خارجة عن سيطرتي',g:'stress'},
+  {t:'الأمور البسيطة أصبحت تزعجني وتستنزف طاقتي (إنهاك رقمي/احتراق نفسي)',g:'stress'},
+  {t:'أعاني من أرق أو نوم غير مريح رغم التعب',g:'sleep'},
+  {t:'أستيقظ تعباً وكأنني لم أنم',g:'sleep'},
+  {t:'لدي آلام جسدية بلا سبب طبي واضح (صداع، شد عضلات، ضيق صدر)',g:'stress'},
+  {t:'ابتعدت عن الأهل والأصدقاء وأفضل العزلة',g:'isol'},
+  {t:'ألجأ للهاتف/السوشيال ميديا هروباً من التفكير لساعات طويلة',g:'stress'},
+  {t:'نبض قلبي سريع أو تسرّعي في ردود الأفعال بسبب التوتر',g:'stress'}
+ ],
+ spiritGood:['أحرص على الصلوات الخمس في وقتها','أحافظ على أذكار الصباح والمساء','أقرأ القرآن أو أستمع إليه بخشوع','أدعو الله وأشكو إليه همومي','أشعر براحة وطمأنينة عند العبادة والذكر','أحرص على الصدقة وفعل الخير','أستغفر وأتوب كلما أخطأت'].map(t=>({t,g:'sgood'})),
+ spiritBad:['وساوس متكررة في الصلاة أو العقيدة تزعجني','أشعر بثقل شديد أو نفور عند الصلاة والذكر','ضيق وخنقة مفاجئة بلا سبب واضح خاصة وقت العبادة','كوابيس متكررة أو أحلام مزعجة تخيفني','سرحان شديد وشرود أثناء القراءة والعبادة لا أتحكم فيه','أحس أني مراقب أو أن شيئاً غير مرئي يلاحقني','تثاؤب مستمر ودموع لا إرادية عند سماع القرآن أو الذكر'].map(t=>({t,g:'sbad'}))
+};
+const TOTAL=QUESTIONS.psych.length+QUESTIONS.stress.length+QUESTIONS.spiritGood.length+QUESTIONS.spiritBad.length;
+const answers={}; let currentStep=0;
+
+/* ============ RENDER QUESTIONS ============ */
+function renderQ(containerId,items,opts,startNum){
+  const c=document.getElementById(containerId);
+  items.forEach((q,i)=>{
+    const id=containerId+'_'+i;
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p><span class="num">${toArEarly(startNum+i)}</span>${q.t}</p><div class="opts">`+
+      opts.map((o,oi)=>`<div class="opt" data-q="${id}" data-v="${o[1]}" data-g="${q.g}" ${q.selfHarm?'data-selfharm="1"':''}>${o[0]}</div>`).join('')+`</div>`;
+    c.appendChild(d);
+  });
+}
+const toArEarly=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+renderQ('qPsych',QUESTIONS.psych,LIKERT,1);
+renderQ('qStress',QUESTIONS.stress,LIKERT,17);
+renderQ('qSpiritGood',QUESTIONS.spiritGood,LIKERT,25);
+renderQ('qSpiritBad',QUESTIONS.spiritBad,FREQ,32);
+
+document.addEventListener('click',e=>{
+  const o=e.target.closest('.opt'); if(!o) return;
+  document.querySelectorAll(`.opt[data-q="${o.dataset.q}"]`).forEach(x=>x.classList.remove('sel'));
+  o.classList.add('sel');
+  answers[o.dataset.q]={v:+o.dataset.v,g:o.dataset.g,selfHarm:o.dataset.selfharm==='1'};
+  saveDraft(); updateProgress();
+});
+
+/* ============ HELPERS ============ */
+const toAr=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function countG(g){return Object.values(answers).filter(a=>a.g===g).reduce((s,a)=>s+a.v,0)}
+function needG(g,n){const k=Object.keys(answers).filter(id=>document.querySelector(`.opt[data-q="${id}"]`)?.dataset.g===g).length;return k}
+function showErr(msg){const b=document.getElementById('errBox');b.textContent='⚠ '+msg;b.style.display='block';b.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>b.style.display='none',4500)}
+function saveDraft(){try{localStorage.setItem('istishara_draft',JSON.stringify({a:answers,f:{n:fName.value,p:fPhone.value,age:fAge.value,g:fGender.value,m:fMarital.value,d:fDuration.value}}))}catch(e){}}
+function updateProgress(){
+  const done=Object.keys(answers).length;
+  document.getElementById('answeredCount').textContent=`أجبت عن ${toAr(done)} من ${toAr(TOTAL)} سؤالاً`;
+  document.getElementById('progFill').style.width=(currentStep/3*76)+'%';
+  document.getElementById('stepLabel').textContent=`الخطوة ${toAr(currentStep+1)} من ٤`;
+  document.querySelectorAll('.step-dot').forEach((d,i)=>{d.classList.toggle('active',i===currentStep);d.classList.toggle('done',i<currentStep);d.querySelector('.dot').textContent=i<currentStep?'✓':toAr(i+1)});
+}
+/* ============ NAVIGATION ============ */
+function validateStep(s){
+  if(s===0){if(!fName.value.trim()){showErr('من فضلك اكتب اسمك أولاً — سيظهر الاسم في أعلى النتيجة.');fName.classList.add('err');fName.focus();return false} fName.classList.remove('err')}
+  const map={1:['qPsych',QUESTIONS.psych.length,'أسئلة الحالة النفسية'],2:['qStress',QUESTIONS.stress.length,'أسئلة الضغوط والنوم'],3:['qSpiritGood',QUESTIONS.spiritGood.length,'أسئلة الروحية الإيجابية']};
+  if(map[s]){const[pre,n,label]=map[s];const done=Object.keys(answers).filter(k=>k.startsWith(pre)).length;if(done<n){showErr(`فضلاً أكمل ${label}: أجبت عن ${toAr(done)} من ${toAr(n)} — لم يتبقَّ إلا القليل.`);return false}}
+  return true;
+}
+function nextStep(n){
+  if(n>currentStep && !validateStep(currentStep)) return;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+  currentStep=n;
+  document.getElementById('step'+n).classList.add('show');
+  observeQs(document.getElementById('step'+n));
+  updateProgress(); window.scrollTo({top:document.getElementById('progressBox').offsetTop-20,behavior:'smooth'});
+  saveDraft();
+}
+let obs;
+function observeQs(scope){ if(obs)obs.disconnect(); obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12}); scope.querySelectorAll('.q').forEach(q=>obs.observe(q)); }
+observeQs(document.getElementById('step0'));
+
+/* ============ RESULT ============ */
+let lastResult=null;
+function showResult(){
+  if(!validateStep(3))return;
+  if(Object.keys(answers).filter(k=>k.startsWith('qSpiritBad')).length<QUESTIONS.spiritBad.length){showErr('فضلاً أكمل أسئلة المؤشرات الروحية الأخيرة حتى تكتمل النتيجة.');return}
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+  document.getElementById('resultPanel').classList.add('show');
+  document.getElementById('progressBox').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  const name=fName.value.trim();
+  const phq=countG('depress'),gad=countG('anxiety'),stress=countG('stress'),sleep=countG('sleep'),isol=countG('isol');
+  const sgood=countG('sgood'),sbad=countG('sbad');
+  const selfHarm=Object.values(answers).some(a=>a.selfHarm&&a.v>0);
+  const psychPct=Math.round(((phq/27)+(gad/21)+(stress/24))/3*100);
+  const spiritPct=Math.round(sgood/21*100);
+  const spiritDisturb=Math.round(sbad/14*100);
+
+  let cat,catColor;
+  if(psychPct<25){cat='حالة مطمئنة غالباً';catColor='background:rgba(45,212,191,.2);color:#5eead4;border:1px solid #2dd4bf'}
+  else if(psychPct<50){cat='ضغط خفيف إلى متوسط — يحتاج متابعة ذاتية';catColor='background:rgba(251,191,36,.15);color:#fcd34d;border:1px solid #fbbf24'}
+  else if(psychPct<75){cat='ضغط مرتفع — يُنصح باستشارة مختص نفسي';catColor='background:rgba(251,146,60,.15);color:#fdba74;border:1px solid #fb923c'}
+  else{cat='ضغط مرتفع جداً — يُنصح بشدة بمراجعة مختص نفسي قريباً';catColor='background:rgba(251,113,133,.15);color:#fda4af;border:1px solid #fb7185'}
+
+  document.getElementById('resName').textContent='نتيجة: '+name;
+  document.getElementById('resCat').innerHTML=`<span class="cat" style="${catColor}">${cat}</span>`;
+  document.getElementById('resMeta').textContent=`العمر: ${fAge.value||'—'} • الحالة: ${fMarital.value||'—'} • التاريخ: ${new Date().toLocaleDateString('ar-EG')}`;
+  document.getElementById('urgentBox').style.display=selfHarm?'block':'none';
+
+  const bars=[['الاكتئاب (PHQ-9)',phq,27,'#fb7185'],['القلق (GAD-7)',gad,21,'#fb923c'],['الضغوط اليومية',stress,24,'#fbbf24'],['اضطراب النوم',sleep,6,'#a78bfa'],['العزلة الاجتماعية',isol,3,'#38bdf8'],['المؤشرات الروحية المزعجة',sbad,14,'#e8c476']];
+  document.getElementById('bars').innerHTML=bars.map(([l,v,mx,c])=>`<div class="bar-row"><div class="lab"><span>${l}</span><span style="color:${c}">${toAr(v)} / ${toAr(mx)}</span></div><div class="bar"><i data-w="${Math.round(v/mx*100)}" style="background:linear-gradient(90deg,${c},${c}bb)"></i></div></div>`).join('');
+  requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%')},150));
+
+  animateRing('ringPsych','valPsych',psychPct); animateRing('ringSpirit','valSpirit',spiritPct);
+
+  const recs=[];
+  if(phq>=10)recs.push('أعراض اكتئاب تستحق مراجعة طبيب نفسي — وجرّب جدول نوم ثابت ونشاطاً يومياً بسيطاً ولو مشياً ٢٠ دقيقة.');
+  if(gad>=10)recs.push('مؤشر قلق مرتفع — مارس تمارين التنفس البطيء، قلّل المنبهات، واكتب مخاوفك قبل النوم لتفريغها.');
+  if(sleep>=4)recs.push('النوم متأثر: أطفئ الشاشات قبل النوم بساعة، والتزم بوقت ثابت، وأذكار النوم تساعد على هدوء الذهن.');
+  if(psychPct<50)recs.push('حافظ على ما يبني راحتك: رياضة خفيفة، صلة بالأهل، ووقت بلا هاتف كل يوم.');
+  if(spiritPct<50)recs.push('قرّب نفسك من الله تدريجياً: صلاة في وقتها، أذكار صباح/مساء، وورد قرآن قصير يومي ولو صفحة.');
+  if(spiritDisturb>=40)recs.push('مؤشرات روحية مزعجة ملحوظة — حافظ على الرقية الشرعية والأذكار، واستشر مختصاً شرعياً موثوقاً إن استمرت.');
+  else if(sbad>0)recs.push('بعض المؤشرات الروحية تحتاج انتباه: داوم على الأذكار والرقية الشرعية ومراقبة نفسك.');
+  if(selfHarm)recs.push('أولوياتك سلامتك: تواصل الآن مع شخص تثق به أو مع المصمم 01027775348 — لا تبقَ وحدك مع هذه الأفكار.');
+  recs.push(`لمناقشة نتيجتك شخصياً مع المصمم: اتصل أو واتساب 01027775348 (محمود مبارك).`);
+  document.getElementById('recList').innerHTML=recs.map(r=>`<li>${r}</li>`).join('');
+
+  lastResult={name,phq,gad,stress,sleep,sbad,sgood,psychPct,spiritPct,cat};
+  confetti(); localStorage.removeItem('istishara_draft');
+}
+function animateRing(ring,valEl,target){
+  const C=326.7, ringEl=document.getElementById(ring), el=document.getElementById(valEl);
+  ringEl.style.strokeDashoffset=C;
+  requestAnimationFrame(()=>setTimeout(()=>{ringEl.style.strokeDashoffset=C-(C*target/100)},100));
+  const t0=performance.now();
+  (function tick(t){const p=Math.min((t-t0)/1600,1),e=1-Math.pow(1-p,3);el.textContent=toAr(Math.round(target*e))+'٪';if(p<1)requestAnimationFrame(tick)})(t0);
+}
+function confetti(){
+  const colors=['#e8c476','#2dd4bf','#fb7185','#a78bfa','#38bdf8'];
+  for(let i=0;i<70;i++){const s=document.createElement('div');s.className='confetti';s.style.left=Math.random()*100+'vw';s.style.background=colors[i%5];s.style.animationDuration=(2.2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5200)}
+}
+function shareWA(){
+  if(!lastResult)return; const r=lastResult;
+  const txt=`نتيجة استمارة التشخيص النفسية والروحية\nالاسم: ${r.name}\nالمؤشر النفسي: ${r.psychPct}٪ (اكتئاب ${r.phq}/27 — قلق ${r.gad}/21)\nالمؤشر الروحي: ${r.spiritPct}٪\nالتصنيف: ${r.cat}\n— أرسلها محمود مبارك (تصميم الاجي عفو ربه محمود مبارك — 01027775348)`;
+  window.open('https://wa.me/201027775348?text='+encodeURIComponent(txt),'_blank');
+}
+function restart(){document.getElementById('resultPanel').classList.remove('show');document.getElementById('progressBox').style.display='block';currentStep=0;nextStep(0)}
+
+/* ============ TITLE ANIMATION ============ */
+(function(){
+  const words=['استمارة','تشخيص','الحالة','النفسية','والروحية'];
+  document.getElementById('mainTitle').innerHTML=words.map((w,i)=>`<span class="word ${w.includes('نفسية')?'grad':''}" style="animation-delay:${i*0.13}s">${w}</span>`).join(' ');
+})();
+
+/* ============ PARTICLES (motion background) ============ */
+(function(){
+  const cv=document.getElementById('particles'),ctx=cv.getContext('2d');let W,H,ps=[];
+  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  rs();addEventListener('resize',rs);
+  for(let i=0;i<70;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,s:Math.random()*.5+.15,o:Math.random()*.6+.15,c:Math.random()>.5?'232,196,118':'45,212,191'});
+  (function loop(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.y-=p.s;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`rgba(${p.c},${p.o})`;ctx.shadowBlur=8;ctx.shadowColor=`rgba(${p.c},.8)`;ctx.fill()});requestAnimationFrame(loop)})();
+})();
+
+/* ============ DRAFT RESTORE ============ */
+const fName=document.getElementById('fName'),fPhone=document.getElementById('fPhone'),fAge=document.getElementById('fAge'),fGender=document.getElementById('fGender'),fMarital=document.getElementById('fMarital'),fDuration=document.getElementById('fDuration');
+try{const d=JSON.parse(localStorage.getItem('istishara_draft')||'null');if(d){Object.assign(answers,d.a||{});fName.value=d.f?.n||'';fPhone.value=d.f?.p||'';fAge.value=d.f?.age||'';fGender.value=d.f?.g||'';fMarital.value=d.f?.m||'';fDuration.value=d.f?.d||'';
+  Object.entries(answers).forEach(([id,a])=>{const el=document.querySelector(`.opt[data-q="${id}"][data-v="${a.v}"]`);if(el)el.classList.add('sel')})}}catch(e){}
+[fName,fPhone,fAge,fGender,fMarital,fDuration].forEach(el=>el.addEventListener('input',saveDraft));
+updateProgress();
+</script>
+</body>
+</html>
